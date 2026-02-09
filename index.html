@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheMediaScientist - Research-Driven Digital Strategy & Operations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Space+Mono:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-navy: #1a4a5e;
+            --color-teal: #1b9b8f;
+            --color-light-teal: #4dd5c8;
+            --color-white: #ffffff;
+            --color-cream: #fafaf8;
+            --color-dark: #0a1f2e;
+            --color-grey: #b8c5cc;
+            --color-accent: #2abfb3;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-mono: 'Space Mono', monospace;
+            --font-body: 'Montserrat', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--color-dark);
+            background: var(--color-cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(27, 155, 143, 0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-navy);
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-text span {
+            color: var(--color-teal);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-navy);
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-teal), var(--color-light-teal));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 5% 4rem;
+            background: linear-gradient(135deg, var(--color-cream) 0%, #f0f4f5 100%);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(27, 155, 143, 0.08) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .hero-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-teal);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--color-navy);
+            letter-spacing: -2px;
+        }
+        
+        .hero h1 strong {
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-teal) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--color-navy);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        
+        .hero-tagline {
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            color: var(--color-teal);
+            margin-bottom: 3rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-navy) 100%);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(27, 155, 143, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(27, 155, 143, 0.4);
+        }
+        
+        .hero-visual {
+            position: relative;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .microscope-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .data-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--color-teal);
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .data-point:nth-child(1) {
+            top: 10%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+        
+        .data-point:nth-child(2) {
+            top: 30%;
+            right: 15%;
+            animation-delay: 0.5s;
+        }
+        
+        .data-point:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 1s;
+        }
+        
+        .data-point:nth-child(4) {
+            bottom: 35%;
+            right: 20%;
+            animation-delay: 1.5s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-20px) scale(1.2);
+                opacity: 1;
+            }
+        }
+        
+        .central-icon {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-teal) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(27, 155, 143, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .central-icon svg {
+            width: 150px;
+            height: 150px;
+            stroke: white;
+            stroke-width: 2;
+            fill: none;
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 5rem;
+        }
+        
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-teal);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--color-navy);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+        
+        .section-title strong {
+            font-weight: 700;
+        }
+        
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--color-navy);
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+        
+        /* About Section */
+        .about {
+            background: white;
+        }
+        
+        .about-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        
+        .about-content h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-navy);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        
+        .about-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+            color: var(--color-navy);
+            opacity: 0.85;
+        }
+        
+        .credentials {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .credential-item {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(27, 155, 143, 0.05) 0%, rgba(26, 74, 94, 0.05) 100%);
+            border-left: 3px solid var(--color-teal);
+            border-radius: 8px;
+        }
+        
+        .credential-item h4 {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--color-teal);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        
+        .credential-item p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        
+        /* Services Section */
+        .services {
+            background: linear-gradient(135deg, var(--color-cream) 0%, #e8f0f2 100%);
+        }
+        
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(27, 155, 143, 0.1);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-teal), var(--color-light-teal));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(27, 155, 143, 0.15);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-light-teal) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .service-icon svg {
+            width: 30px;
+            height: 30px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+        
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--color-navy);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .service-card p {
+            color: var(--color-navy);
+            line-height: 1.8;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .service-features li {
+            padding: 0.5rem 0;
+            color: var(--color-navy);
+            opacity: 0.7;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .service-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-teal);
+            font-weight: 700;
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            background: white;
+        }
+        
+        .portfolio-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            background: var(--color-cream);
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        
+        .portfolio-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(27, 155, 143, 0.9) 0%, rgba(26, 74, 94, 0.9) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+        
+        .portfolio-item:hover::before {
+            opacity: 1;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(27, 155, 143, 0.2);
+        }
+        
+        .portfolio-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            color: white;
+            z-index: 2;
+            transform: translateY(60%);
+            transition: transform 0.4s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-content {
+            transform: translateY(0);
+        }
+        
+        .portfolio-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .portfolio-content p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .portfolio-label {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Insights/Blog Section */
+        .insights {
+            background: var(--color-navy);
+            color: white;
+        }
+        
+        .insights .section-label {
+            color: var(--color-light-teal);
+        }
+        
+        .insights .section-title {
+            color: white;
+        }
+        
+        .insights .section-description {
+            color: white;
+            opacity: 0.8;
+        }
+        
+        .insights-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+        
+        .insight-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .insight-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-10px);
+            border-color: var(--color-teal);
+        }
+        
+        .insight-date {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--color-light-teal);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        
+        .insight-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .insight-card p {
+            color: white;
+            opacity: 0.8;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .read-more {
+            color: var(--color-light-teal);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+        
+        .read-more:hover {
+            gap: 1rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--color-cream) 0%, white 100%);
+        }
+        
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 4rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(27, 155, 143, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-navy);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(27, 155, 143, 0.2);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--color-cream);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-teal);
+            background: white;
+            box-shadow: 0 5px 20px rgba(27, 155, 143, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .submit-button {
+            width: 100%;
+            padding: 1.3rem;
+            background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-navy) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(27, 155, 143, 0.3);
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(27, 155, 143, 0.4);
+        }
+        
+        .contact-info {
+            margin-top: 3rem;
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(27, 155, 143, 0.2);
+        }
+        
+        .contact-info p {
+            color: var(--color-navy);
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info a {
+            color: var(--color-teal);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-info a:hover {
+            color: var(--color-navy);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--color-light-teal);
+        }
+        
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-column h4 {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            color: var(--color-light-teal);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+        
+        .footer-column a:hover {
+            opacity: 1;
+            color: var(--color-light-teal);
+            padding-left: 0.5rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid,
+            .insights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .portfolio-grid,
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .credentials {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form {
+                padding: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <img src="logo.png" alt="TheMediaScientist Logo" class="logo-img">
+                <span class="logo-text">TheMedia<span>Scientist</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#insights">Insights</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-label">Research-Driven Strategy</div>
+                <h1>Where <strong>Science</strong> Meets Digital <strong>Excellence</strong></h1>
+                <p class="hero-subtitle">Transforming data into strategy, insights into growth, and research into results.</p>
+                <p class="hero-tagline">// Research, strategy, execution</p>
+                <a href="#contact" class="cta-button">WORK WITH ME</a>
+            </div>
+            <div class="hero-visual">
+                <div class="microscope-container">
+                    <div class="data-point"></div>
+                    <div class="data-point"></div>
+                    <div class="data-point"></div>
+                    <div class="data-point"></div>
+                    <div class="central-icon">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="35" r="12" />
+                            <line x1="50" y1="47" x2="50" y2="70" />
+                            <line x1="35" y1="70" x2="65" y2="70" />
+                            <line x1="40" y1="75" x2="60" y2="75" />
+                            <rect x="45" y="78" width="10" height="8" />
+                            <line x1="62" y1="30" x2="75" y2="17" />
+                            <line x1="75" y1="17" x2="85" y2="17" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header">
+            <div class="section-label">Background & Philosophy</div>
+            <h2 class="section-title">Precision Meets <strong>Creativity</strong></h2>
+            <p class="section-description">Where scientific rigor meets strategic innovation to deliver measurable, transformative results for forward-thinking brands and organizations.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-content">
+                <h3>A Unique Methodology</h3>
+                <p>With a foundation in scientific research and an expertise in digital strategy, I bring a data-driven, hypothesis-tested approach to every project. My work bridges the gap between analytical precision and creative execution.</p>
+                <p>Every campaign is treated as an experiment—strategized with purpose, executed with precision, and optimized through continuous analysis. This scientific approach ensures sustainable growth and measurable ROI for my clients.</p>
+                <p>From content strategy to operational efficiency, I leverage research methodologies and proven frameworks to transform digital presence into competitive advantage.</p>
+            </div>
+            <div class="credentials">
+                <div class="credential-item">
+                    <h4>Scientific Training</h4>
+                    <p>Research methodology & analytical framework expertise</p>
+                </div>
+                <div class="credential-item">
+                    <h4>Digital Strategy</h4>
+                    <p>Multi-platform campaign management & optimization</p>
+                </div>
+                <div class="credential-item">
+                    <h4>Content Mastery</h4>
+                    <p>Research-backed storytelling & audience engagement</p>
+                </div>
+                <div class="credential-item">
+                    <h4>Operations Excellence</h4>
+                    <p>Systems design & workflow optimization</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <div class="section-label">Service Offerings</div>
+            <h2 class="section-title">Strategic <strong>Solutions</strong></h2>
+            <p class="section-description">Comprehensive digital strategy and operations support designed to elevate your brand and streamline your business.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <h3>Digital Marketing Strategy</h3>
+                <p>Research-driven campaigns that connect with your audience and drive measurable results across all digital channels.</p>
+                <ul class="service-features">
+                    <li>Market research & competitive analysis</li>
+                    <li>Multi-channel campaign development</li>
+                    <li>Performance tracking & optimization</li>
+                    <li>Audience segmentation & targeting</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h3>Content Creation & Strategy</h3>
+                <p>Scientific storytelling that educates, engages, and converts your target audience into loyal customers.</p>
+                <ul class="service-features">
+                    <li>Content calendars & editorial strategy</li>
+                    <li>Research-backed copywriting</li>
+                    <li>Brand voice development</li>
+                    <li>SEO optimization & distribution</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                </div>
+                <h3>Social Media Management</h3>
+                <p>Platform-specific strategies that build communities, amplify reach, and create authentic brand connections.</p>
+                <ul class="service-features">
+                    <li>Platform strategy & optimization</li>
+                    <li>Community management & engagement</li>
+                    <li>Content creation & curation</li>
+                    <li>Analytics & performance reporting</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <h3>Virtual Assistance & Operations</h3>
+                <p>Strategic support that streamlines operations, optimizes workflows, and frees you to focus on growth.</p>
+                <ul class="service-features">
+                    <li>Project management & coordination</li>
+                    <li>Systems & process optimization</li>
+                    <li>Research & data analysis</li>
+                    <li>Administrative excellence</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="section-header">
+            <div class="section-label">Work & Results</div>
+            <h2 class="section-title">Portfolio & <strong>Case Studies</strong></h2>
+            <p class="section-description">Evidence-based results from strategic campaigns and initiatives that drive measurable business growth.</p>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-content">
+                    <div class="portfolio-label">Content Strategy</div>
+                    <h3>Brand Transformation</h3>
+                    <p>Complete content overhaul resulting in 340% increase in organic engagement and 215% growth in qualified leads.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-content">
+                    <div class="portfolio-label">Social Media</div>
+                    <h3>Community Growth</h3>
+                    <p>Research-driven social strategy that grew audience by 450% while increasing conversion rate by 180%.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-content">
+                    <div class="portfolio-label">Digital Campaign</div>
+                    <h3>Product Launch</h3>
+                    <p>Multi-channel campaign strategy that exceeded launch goals by 275% with scientifically-tested messaging.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-content">
+                    <div class="portfolio-label">Operations</div>
+                    <h3>Process Optimization</h3>
+                    <p>Workflow redesign that reduced operational overhead by 60% while improving team productivity by 85%.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-content">
+                    <div class="portfolio-label">Strategy Framework</div>
+                    <h3>Market Positioning</h3>
+                    <p>Comprehensive research and strategic repositioning that captured 35% market share in 6 months.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-content">
+                    <div class="portfolio-label">Brand Identity</div>
+                    <h3>Rebranding Success</h3>
+                    <p>Data-informed brand evolution that increased brand recall by 290% and customer lifetime value by 165%.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section class="insights" id="insights">
+        <div class="section-header">
+            <div class="section-label">Thought Leadership</div>
+            <h2 class="section-title">Research & <strong>Insights</strong></h2>
+            <p class="section-description">Scientific perspectives on digital strategy, marketing trends, and data-driven decision making.</p>
+        </div>
+        <div class="insights-grid">
+            <div class="insight-card">
+                <div class="insight-date">FEB 2026</div>
+                <h3>The Scientific Method in Digital Marketing</h3>
+                <p>How applying research methodologies to campaign development yields consistently superior results and measurable ROI.</p>
+                <a href="#" class="read-more">Read Article →</a>
+            </div>
+            <div class="insight-card">
+                <div class="insight-date">JAN 2026</div>
+                <h3>Data-Driven Content Strategy</h3>
+                <p>Leveraging audience research and behavioral analytics to create content that truly resonates and converts.</p>
+                <a href="#" class="read-more">Read Article →</a>
+            </div>
+            <div class="insight-card">
+                <div class="insight-date">DEC 2025</div>
+                <h3>Optimizing Operations Through Systems Thinking</h3>
+                <p>A scientific approach to workflow design that maximizes efficiency while maintaining quality and creativity.</p>
+                <a href="#" class="read-more">Read Article →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <div class="section-label">Let's Connect</div>
+            <h2 class="section-title">Work <strong>With Me</strong></h2>
+            <p class="section-description">Ready to transform your digital presence with research-driven strategy? Let's discuss how we can achieve your goals together.</p>
+        </div>
+        <div class="contact-container">
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="service">Service Interest</label>
+                    <select id="service" name="service" required>
+                        <option value="">Select a service...</option>
+                        <option value="digital-marketing">Digital Marketing Strategy</option>
+                        <option value="content-strategy">Content Creation & Strategy</option>
+                        <option value="social-media">Social Media Management</option>
+                        <option value="virtual-assistance">Virtual Assistance & Operations</option>
+                        <option value="consultation">Strategic Consultation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Project Details</label>
+                    <textarea id="message" name="message" required placeholder="Tell me about your project and goals..."></textarea>
+                </div>
+                <button type="submit" class="submit-button">SEND MESSAGE</button>
+            </form>
+            <div class="contact-info">
+                <p>Prefer to reach out directly?</p>
+                <p><a href="/cdn-cgi/l/email-protection#bcd4d9d0d0d3fcc8d4d9d1d9d8d5ddcfdfd5d9d2c8d5cfc892dfd3"><span class="__cf_email__" data-cfemail="1078757c7c7f506478757d75747971637379757e647963643e737f">[email&#160;protected]</span></a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <img src="logo.png" alt="TheMediaScientist Logo" style="height: 60px; width: auto;">
+                    <h3>TheMediaScientist</h3>
+                </div>
+                <p>Research-driven digital strategy and operations support for ambitious brands and organizations.</p>
+                <p style="font-family: var(--font-mono); font-size: 0.85rem; opacity: 0.7;">// Research, strategy, execution</p>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Digital Marketing</a></li>
+                    <li><a href="#services">Content Strategy</a></li>
+                    <li><a href="#services">Social Media</a></li>
+                    <li><a href="#services">Virtual Assistance</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#insights">Insights</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Email</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TheMediaScientist. All rights reserved. | Research, strategy, execution.</p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handling
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you within 24 hours.');
+            this.reset();
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .portfolio-item, .insight-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
